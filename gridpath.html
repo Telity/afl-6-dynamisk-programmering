@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid Paths - Dynamisk Programmering</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .grid-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        table {
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        td {
+            width: 60px;
+            height: 60px;
+            border: 2px solid #333;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        td.wall {
+            background-color: #000;
+        }
+
+        td.start {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        td.end {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        td.filled {
+            background-color: #FFF9C4;
+        }
+
+        td.highlight {
+            background-color: #FF9800;
+            color: white;
+            font-size: 24px;
+            animation: pulse 0.5s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .info {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 16px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>Afleveringsopgave 6: Grid Paths</h1>
+    <div class="info">
+        Tæl antallet af stier fra S (start) til E (slut) ved kun at bevæge sig ned eller til højre
+    </div>
+
+    <div class="controls">
+        <button id="beregnBtn" onclick="startBeregning()">Beregn Stier</button>
+    </div>
+
+    <div class="grid-container">
+        <table id="gridTable">
+            <!-- Grid genereres af JavaScript -->
+        </table>
+    </div>
+
+    <script src="gridpath.js"></script>
+</body>
+</html>
