@@ -2,15 +2,19 @@
 const rows = 5; 
 
 const columns = 12; 
+const dp = new Array(rows);
 
 function bottomUp(n){
 
-  const dp = new Array(n +1);
 
-  for(int i = 0; i <= rows; i ++) {
-    for(int j = 0; j <=columns; j++){
-      right(dp[i][j]) + down(dp[i][j])
-      dp[i][j] = 0;
+  for(let i = 0; i < rows; i++){
+    dp[i] = new Array(columns);
+  }
+
+  for(let i = 0; i < rows; i ++) {
+    for(let j = 0; j < columns; j++){
+      let result = right(dp[i][j]) + down(dp[i][j])
+      dp[i][j] = result;
 
     }
   }
@@ -19,7 +23,7 @@ function bottomUp(n){
 }
 
 
-function right(dp[i][j]){
+function right(i,j){
   if(dp[i][j-1] <= 1){
     return 1;
   }
@@ -28,7 +32,7 @@ function right(dp[i][j]){
   }
 }
 
-function down(dp[i][j]){
+function down(i, j){
   if(dp[i-1][j]) <= 1 {
     return 1;
   }
