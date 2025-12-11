@@ -32,6 +32,9 @@ async function bottomUp(){
       if(i === rows-1 && j === columns-1){
         continue;
       }
+      if(dp[i][j] === true){
+        continue;
+      }
       let result = right(i,j) + down(i,j)
       dp[i][j] = result;
       updateCell(i, j, result);
