@@ -65,3 +65,33 @@ function down(i, j){
     return 0; 
   }
 }
+
+
+
+function isWall(i,  j) {
+  for(let g = 0; g < walls.length; g++){
+    if(i === walls[g][0] && j === walls[g][1]){
+      return true;
+    }
+  }
+  return false;
+}
+
+function initializeGrid(){
+  const table = document.getElementById("gridTable");
+  table.innerHTML = '';
+
+  for(let i = 0; i < rows; i++) {
+    const row = table.insertRow();
+
+    for(let j = 0; j < columns; j++) {
+      const cell = row.insertCell();
+      cell.id = `cell-${i}-${j}`;
+
+      if(isWall(i, j)) {
+        cell.className = 'wall';
+      }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initializeGrid);
