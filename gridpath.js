@@ -99,4 +99,20 @@ function initializeGrid(){
   }
 }
 
+function updateCell(i, j, value) {
+  const cell = document.getElementById(`cell-${i}-${j}`);
+
+  if(cell && !cell.classList.contains('wall')) {
+    if(i === 0 && j === 0) {
+      cell.textContent = `S=${value}`;
+      cell.classList.add('highlight');
+    } else if(i === rows-1 && j === columns-1) {
+      cell.textContent = `E=${value}`;
+    } else {
+      cell.textContent = value;
+    }
+    cell.classList.add('filled');
+  }
+}
+
 document.addEventListener('DOMContentLoaded', initializeGrid);
