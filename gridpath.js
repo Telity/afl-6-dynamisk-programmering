@@ -5,14 +5,16 @@ const columns = 12;
 const dp = new Array(rows);
 const walls = [[0,3],[0,9],[1,1],[1,5],[2,2],[2,7],[2,11],[3,4]]
 
-function bottomUp(){
+async function bottomUp(){
 
 
   for(let i = 0; i < rows; i++){
     dp[i] = new Array(columns);
   }
-    
+
   dp[rows-1][columns-1] = 1;
+  updateCell(rows-1, columns-1, 1);
+  await sleep(200);
 
   for(let i = 0; i < rows; i++){
     for(let j = 0; j < columns; j++){
@@ -32,11 +34,15 @@ function bottomUp(){
       }
       let result = right(i,j) + down(i,j)
       dp[i][j] = result;
+      updateCell(i, j, result);
+      await sleep(50);
 
     }
   }
-    
-  
+
+  // Highlight final result at S
+  updateCell(0, 0, dp[0][0]);
+
 }
 
 
@@ -113,6 +119,29 @@ function updateCell(i, j, value) {
     }
     cell.classList.add('filled');
   }
+}
+
+// Sleep function for animation delays
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+// Main function called when button is clicked
+async function startBeregning() {
+  const btn = document.getElementById('beregnBtn');
+  btn.disabled = true;
+  btn.textContent = 'Beregner...';
+
+  // Reset and initialize grid
+  initializeGrid();
+  await sleep(300);
+
+  // Run the calculation
+  await bottomUp();
+
+  // Re-enable button
+  btn.disabled = false;
+  btn.textContent = 'Beregn Stier Igen';
 }
 
 document.addEventListener('DOMContentLoaded', initializeGrid);
