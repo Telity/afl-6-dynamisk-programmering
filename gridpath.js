@@ -1,18 +1,35 @@
 
 const rows = 5; 
+const columns = 12;
 
-const columns = 12; 
 const dp = new Array(rows);
-dp[rows-1][columns-1] = 1; 
-function bottomUp(n){
+const walls = [[0,3],[0,9],[1,1],[1,5],[2,2],[2,7],[2,11],[3,4]]
+
+function bottomUp(){
 
 
   for(let i = 0; i < rows; i++){
     dp[i] = new Array(columns);
   }
+    
+  dp[rows-1][columns-1] = 1;
 
-  for(let i = rows-1; i <= 0; i --) {
-    for(let j = columns-1; j <= 0; j--){
+  for(let i = 0; i < rows; i++){
+    for(let j = 0; j < columns; j++){
+      for(let g = 0; g < 8; g++){
+        if(i === walls[g][0] && j === walls[g][1]){
+          dp[i][j] = true;
+        }
+           
+      }
+    }
+  } 
+  
+  for(let i = rows-1; i >= 0; i --) {
+    for(let j = columns-1; j >= 0; j--){
+      if(i === rows-1 && j === columns-1){
+        continue;
+      }
       let result = right(i,j) + down(i,j)
       dp[i][j] = result;
 
@@ -23,17 +40,25 @@ function bottomUp(n){
 }
 
 
-function right(i,j){
-  if(dp[i][j+1] > 0){
+function right(i,j){ 
+
+  if(j < columns-1){
+    if(dp[i][j+1]){
+      return 0;
+    }
     return dp[i][j+1];
   }
-  else {
+  else{
     return 0;
   }
 }
 
 function down(i, j){
-  if(dp[i+1][j] > 0) {
+
+  if(i < rows-1){ 
+    if(dp[i+1][j]){
+      return 0; 
+    }
     return dp[i+1][j];
   }
   else {
