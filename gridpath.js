@@ -29,9 +29,11 @@ async function bottomUp(){
   
   for(let i = rows-1; i >= 0; i --) {
     for(let j = columns-1; j >= 0; j--){
+      //skkipper hvis vi er op end position
       if(i === rows-1 && j === columns-1){
         continue;
       }
+      /skips der hvor der er walls 
       if(dp[i][j] === true){
         continue;
       }
