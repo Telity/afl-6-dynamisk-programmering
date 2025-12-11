@@ -49,7 +49,7 @@ async function bottomUp(){
 function right(i,j){ 
 
   if(j < columns-1){
-    if(dp[i][j+1]){
+    if(dp[i][j+1] === true){
       return 0;
     }
     return dp[i][j+1];
@@ -62,7 +62,7 @@ function right(i,j){
 function down(i, j){
 
   if(i < rows-1){ 
-    if(dp[i+1][j]){
+    if(dp[i+1][j] === true){
       return 0; 
     }
     return dp[i+1][j];
