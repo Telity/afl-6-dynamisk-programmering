@@ -90,7 +90,12 @@ function initializeGrid(){
 
       if(isWall(i, j)) {
         cell.className = 'wall';
+      } else if(i === 0 && j === 0) {
+        cell.textContent = 'S';
+      } else if(i === rows-1 && j === columns-1) {
+        cell.textContent = 'E';
       }
+    }
   }
 }
 
